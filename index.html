@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S.H.I.E.L.D. – Fascicolo personale</title>
+<meta name="theme-color" content="#23272b">
+<style>
+:root{
+  --desk:#23272b; --paper:#e9e2cf; --ink:#1d1b17; --stamp:#b3261e; --steel:#8c949b; --term:#8fe3c0;
+  --mono:"Courier New",Courier,ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{--desk:#15181b}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--desk);color:var(--ink);font-family:var(--mono);font-size:16px;line-height:1.5;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+
+/* ---- Sequenza di accesso ---- */
+#boot{position:fixed;inset:0;background:#0c0f10;color:var(--term);display:flex;align-items:center;justify-content:center;
+  padding:24px;z-index:10;transition:opacity .5s}
+#boot.done{opacity:0;pointer-events:none}
+#boot pre{margin:0;font:inherit;white-space:pre-wrap;max-width:32rem;width:100%}
+.bar{display:inline-block;width:10rem;height:.8em;border:1px solid var(--term);vertical-align:middle;margin-left:.5rem}
+.bar i{display:block;height:100%;width:0;background:var(--term);transition:width 1.1s steps(12)}
+
+/* ---- Fascicolo ---- */
+main{max-width:46rem;margin:0 auto;padding:20px 14px 48px}
+.folder{background:var(--paper);padding:28px 22px 32px;position:relative;
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(29,27,23,.07) 31px 32px);
+  box-shadow:0 0 0 1px #0004,0 18px 40px #0006}
+.tab{position:absolute;top:-14px;left:22px;background:var(--paper);padding:2px 14px;font-weight:700;letter-spacing:.12em;font-size:.8rem;border:1px solid #0003;border-bottom:0}
+.stamp{position:absolute;top:26px;right:18px;border:3px solid var(--stamp);color:var(--stamp);padding:2px 10px;
+  font-weight:700;letter-spacing:.15em;transform:rotate(7deg);font-size:1.05rem;opacity:.88}
+h1{font-size:1.9rem;letter-spacing:.14em;margin:0 0 2px;padding-right:7rem}
+.sub{margin:0 0 22px;color:#4a463c}
+
+.head{display:grid;grid-template-columns:9.5rem 1fr;gap:20px;margin-bottom:26px}
+.photo{aspect-ratio:3/4;background:#cfc7b0;border:2px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative}
+.photo svg{width:78%;fill:#8d856f}
+.photo span{position:absolute;top:4px;left:6px;font-size:.7rem;color:#5b5646}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-content:start}
+dt{font-weight:700}
+dd{margin:0}
+
+h2{font-size:1rem;letter-spacing:.12em;border-bottom:2px solid var(--ink);padding-bottom:3px;margin:28px 0 10px}
+p{margin:0 0 10px}
+ul.log{list-style:none;margin:0;padding:0}
+ul.log li{display:grid;grid-template-columns:6.5rem 1fr;gap:12px;padding:6px 0;border-bottom:1px dashed #0004}
+
+/* ---- Oscuramenti ---- */
+.red{background:var(--ink);color:var(--ink);border:0;font:inherit;padding:0 .15em;cursor:pointer;border-radius:0;transition:background .35s,color .35s}
+.red:hover{background:#3a372f}
+.red[aria-pressed=true]{background:transparent;color:var(--stamp);cursor:default;text-decoration:underline wavy #b3261e66}
+.hint{font-size:.85rem;color:#4a463c;margin-top:6px}
+
+footer{margin-top:30px;font-size:.8rem;color:#4a463c;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:8px}
+.code{letter-spacing:.2em}
+
+@media (max-width:520px){
+  .head{grid-template-columns:1fr}
+  .photo{max-width:9.5rem}
+  h1{font-size:1.5rem;padding-right:0;margin-top:34px}
+  ul.log li{grid-template-columns:1fr;gap:0}
+}
+@media (prefers-reduced-motion:reduce){.bar i,#boot,.red{transition:none}}
+</style>
+</head>
+<body>
+
+<div id="boot" aria-live="polite">
+<pre id="bootText"></pre>
+</div>
+
+<main>
+<article class="folder">
+  <div class="tab">FASCICOLO PERSONALE</div>
+  <div class="stamp">RISERVATO</div>
+
+  <h1 id="name">PHIL COULSON</h1>
+  <p class="sub" id="role">Direttore · Accesso livello 10</p>
+
+  <section class="head">
+    <div class="photo" role="img" aria-label="Fotografia non disponibile">
+      <span>FOTO</span>
+      <svg viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="42" r="20"/><path d="M8 120c2-28 18-44 42-44s40 16 42 44z"/></svg>
+    </div>
+    <dl id="facts"></dl>
+  </section>
+
+  <h2>PROFILO</h2>
+  <p id="profile"></p>
+
+  <h2>REGISTRO MISSIONI</h2>
+  <ul class="log" id="log"></ul>
+
+  <h2>NOTE DEL DIRETTORE</h2>
+  <p id="notes"></p>
+  <p class="hint">Tocca i riquadri neri per declassificare il testo.</p>
+
+  <footer>
+    <span>Copia n. <span id="copy"></span></span>
+    <span class="code" id="foot"></span>
+  </footer>
+</article>
+</main>
+
+<script>
+/* ===== MODIFICA QUI I CONTENUTI ===== */
+const DATA = {
+  name: "PHIL COULSON",
+  role: "Direttore · Accesso livello 10",
+  facts: [
+    ["Matricola", "0010-1026"],
+    ["Divisione", "Logistica"],
+    ["Grado", "Direttore"],
+    ["Autorizzazione", "Livello 10"],
+    ["Stato", "Attivo"]
+  ],
+  profile: "Agente di lungo corso, noto per la calma sotto pressione e per l'abitudine di preparare sempre un piano di riserva. Coordina squadre sul campo e logistica con la stessa attenzione ai dettagli.",
+  // Usa [[testo]] per un oscuramento che si può toccare per rivelare
+  missions: [
+    ["12/03/2019", "Recupero materiale a [[Praga. Esito: positivo, nessun testimone]]."],
+    ["04/09/2020", "Scorta di un delegato presso [[la sede di Ginevra]]."],
+    ["21/06/2022", "Operazione [[CODICE ROSSO]]: contenimento di un'anomalia nel deserto."],
+    ["30/11/2025", "Riorganizzazione delle linee di rifornimento in [[tre continenti]]."]
+  ],
+  notes: "L'agente è affidabile. Se leggi questo, [[hai superato il controllo di livello 10]]. Non lasciare il fascicolo incustodito.",
+  foot: "SHD-0010-1026"
+};
+/* ===================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const redact = s => esc(s).replace(/\[\[(.+?)\]\]/g, (_, t) =>
+  `<button class="red" aria-pressed="false" aria-label="Testo oscurato, tocca per rivelare">${t}</button>`);
+
+document.title = "S.H.I.E.L.D. – " + DATA.name;
+$("name").textContent = DATA.name;
+$("role").textContent = DATA.role;
+$("facts").innerHTML = DATA.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+$("profile").innerHTML = redact(DATA.profile);
+$("log").innerHTML = DATA.missions.map(([d, t]) => `<li><span>${esc(d)}</span><span>${redact(t)}</span></li>`).join("");
+$("notes").innerHTML = redact(DATA.notes);
+$("foot").textContent = DATA.foot;
+$("copy").textContent = String(Math.floor(Math.random() * 900) + 100);
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".red");
+  if (!b || b.getAttribute("aria-pressed") === "true") return;
+  b.setAttribute("aria-pressed", "true");
+  b.removeAttribute("aria-label");
+});
+
+/* Sequenza di accesso */
+(function(){
+  const boot = $("boot"), out = $("bootText");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lines = [
+    "S.H.I.E.L.D. // TERMINALE SICURO",
+    "Lettura codice... OK",
+    "Verifica identità... OK",
+    "Livello di accesso richiesto: 10",
+    'Caricamento fascicolo <span class="bar"><i id="fill"></i></span>',
+    "",
+    "ACCESSO CONCESSO"
+  ];
+  const finish = () => { boot.classList.add("done"); setTimeout(() => boot.remove(), 600); };
+  if (reduce) { finish(); return; }
+  let i = 0;
+  (function next(){
+    out.innerHTML += (i ? "\n" : "") + lines[i];
+    if (lines[i].includes("fill")) requestAnimationFrame(() => requestAnimationFrame(() => $("fill").style.width = "100%"));
+    i++;
+    if (i < lines.length) setTimeout(next, i === 5 ? 1300 : 380);
+    else setTimeout(finish, 700);
+  })();
+  boot.addEventListener("click", finish);
+})();
+</script>
+</body>
+</html>
