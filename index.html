@@ -40,6 +40,8 @@ h1{font-size:1.9rem;letter-spacing:.14em;margin:0 0 2px;padding-right:7rem}
 .photo{aspect-ratio:3/4;background:#cfc7b0;border:2px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative}
 .photo svg{width:78%;fill:#8d856f}
 .photo span{position:absolute;top:4px;left:6px;font-size:.7rem;color:#5b5646}
+.photo{background:#000}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:44% 18%;display:block}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-content:start}
 dt{font-weight:700}
 dd{margin:0}
@@ -82,8 +84,8 @@ footer{margin-top:30px;font-size:.8rem;color:#4a463c;display:flex;justify-conten
   <p class="sub" id="role">Direttore · Accesso livello 10</p>
 
   <section class="head">
-    <div class="photo" role="img" aria-label="Fotografia non disponibile">
-      <img src="/Coulson.png">
+    <div class="photo">
+      <img src="./Coulson.png" alt="Fotografia di Phil Coulson" width="600" height="779">
     </div>
     <dl id="facts"></dl>
   </section>
